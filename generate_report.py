@@ -154,7 +154,7 @@ def get_git_metrics(interval="weekly", report_date=None, since_override=None):
 
 def create_charts(students, timeline_activity, interval):
     """Generates visual workload and trend charts."""
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 3.8))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 2.65))
     authors = list(students.keys())
     periods = sorted(timeline_activity.keys())
 
@@ -187,7 +187,7 @@ def create_charts(students, timeline_activity, interval):
     plt.savefig(img_buffer, format='png', dpi=200)
     plt.close()
     img_buffer.seek(0)
-    return Image(img_buffer, width=500, height=170)
+    return Image(img_buffer, width=500, height=120)
 
 
 def generate_pdf(interval="weekly", report_date=None, since_override=None, remarks=None):
@@ -216,8 +216,8 @@ def generate_pdf(interval="weekly", report_date=None, since_override=None, remar
         pagesize=letter,
         rightMargin=36,
         leftMargin=36,
-        topMargin=30,
-        bottomMargin=30
+        topMargin=24,
+        bottomMargin=24
     )
 
     styles = getSampleStyleSheet()
@@ -244,7 +244,7 @@ def generate_pdf(interval="weekly", report_date=None, since_override=None, remar
     )
     section_style = ParagraphStyle(
         'SectionStyle', parent=styles['Heading2'],
-        fontSize=10.5, leading=14, textColor=colors.HexColor("#0F172A"), spaceBefore=7, spaceAfter=4
+        fontSize=10.5, leading=14, textColor=colors.HexColor("#0F172A"), spaceBefore=4, spaceAfter=4
     )
     sub_section_style = ParagraphStyle(
         'SubSectionStyle', parent=styles['Heading3'],
@@ -264,7 +264,7 @@ def generate_pdf(interval="weekly", report_date=None, since_override=None, remar
     )
     sig_block_style = ParagraphStyle(
         'SigBlockStyle', parent=styles['Normal'],
-        fontSize=9, leading=15, textColor=colors.HexColor("#0F172A"), alignment=0
+        fontSize=9, leading=13, textColor=colors.HexColor("#0F172A"), alignment=0
     )
 
     story = []
@@ -389,19 +389,19 @@ def generate_pdf(interval="weekly", report_date=None, since_override=None, remar
             story.append(Spacer(1, 2))
 
     # 6. Symmetrical Signatures
-    story.append(Spacer(1, 16))
+    story.append(Spacer(1, 8))
 
     mentor_cell = [
         Paragraph("<b>Name:</b> ___________________________", sig_block_style),
         Paragraph("<b>Designation:</b> Project Mentor", sig_block_style),
-        Spacer(1, 6),
+        Spacer(1, 2),
         Paragraph("<b>Signature:</b> ________________________", sig_block_style),
     ]
 
     coordinator_cell = [
         Paragraph("<b>Name:</b> ___________________________", sig_block_style),
         Paragraph("<b>Designation:</b> Lab Coordinator", sig_block_style),
-        Spacer(1, 6),
+        Spacer(1, 2),
         Paragraph("<b>Signature:</b> ________________________", sig_block_style),
     ]
 
