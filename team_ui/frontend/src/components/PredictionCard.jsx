@@ -1,4 +1,9 @@
-import { CONFIDENCE_THRESHOLD, CLOSE_CALL_MARGIN, LOOK_ALIKE_GROUPS } from '../constants.js'
+import {
+  CONFIDENCE_THRESHOLD,
+  CLOSE_CALL_MARGIN,
+  LOOK_ALIKE_GROUPS,
+  LATENCY_TARGET_MS,
+} from '../constants.js'
 
 // Big predicted word + confidence bar. Below the threshold we show
 // "Prediction uncertain" and keep the top guess small (DESIGN.md rule).
@@ -71,6 +76,18 @@ export default function PredictionCard({ prediction, predicting = false, vocab =
           />
         </div>
       </div>
+
+      {prediction?.latencyMs != null && !predicting && (
+        <p
+          className={`mt-2 text-xs ${
+            prediction.latencyMs > LATENCY_TARGET_MS ? 'text-amber-300' : 'text-slate-500'
+          }`}
+        >
+          answered in {prediction.latencyMs} ms
+          {prediction.latencyMs > LATENCY_TARGET_MS &&
+            ` (target < ${LATENCY_TARGET_MS / 1000} s)`}
+        </p>
+      )}
 
       {ranked && !predicting && (
         <div className="mt-4">

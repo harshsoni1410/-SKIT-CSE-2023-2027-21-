@@ -2,15 +2,17 @@ import { CONFIDENCE_THRESHOLD } from '../constants.js'
 
 // Prediction history -> CSV text, oldest first (the UI list is newest first).
 // Columns: time, word, confidence (0..1), uncertain (true when below the
-// threshold the UI greys out).
+// threshold the UI greys out), latency_ms (round trip to the backend; empty
+// for entries recorded before latency was measured).
 export function historyToCsv(history) {
-  const rows = [['time', 'word', 'confidence', 'uncertain']]
+  const rows = [['time', 'word', 'confidence', 'uncertain', 'latency_ms']]
   for (const item of [...history].reverse()) {
     rows.push([
       item.time,
       item.word,
       item.confidence.toFixed(3),
       String(item.confidence < CONFIDENCE_THRESHOLD),
+      item.latencyMs ?? '',
     ])
   }
   return rows.map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n'

@@ -10,6 +10,11 @@ export const WS_URL = import.meta.env.VITE_WS_URL || 'ws://localhost:8000/ws/pre
 // Backend HTTP base (for GET /vocab etc). Override with VITE_API_URL if needed.
 export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
+// Target time from sending a sequence to getting the word back (PRD.md section 6:
+// "Prediction latency after a sequence completes: < 1 s"). Slower answers are
+// shown in amber on the prediction card.
+export const LATENCY_TARGET_MS = 1000
+
 // How many predictions to keep in the history list.
 export const HISTORY_LIMIT = 10
 

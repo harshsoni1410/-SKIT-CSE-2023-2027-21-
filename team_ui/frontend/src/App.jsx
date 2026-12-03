@@ -40,10 +40,18 @@ export default function App() {
       const tensor = sequenceToTensor(sequence)
       setPredicting(true)
       try {
+        // round trip: WebSocket send -> backend preprocessing + model -> reply
+        const sentAt = performance.now()
         const res = await predictClient.predict(tensor)
-        setPrediction({ word: res.word, confidence: res.confidence, probs: res.probs })
+        const latencyMs = Math.round(performance.now() - sentAt)
+        setPrediction({ word: res.word, confidence: res.confidence, probs: res.probs, latencyMs })
         setHistory((h) => [
-          { word: res.word, confidence: res.confidence, time: new Date().toLocaleTimeString() },
+          {
+            word: res.word,
+            confidence: res.confidence,
+            latencyMs,
+            time: new Date().toLocaleTimeString(),
+          },
           ...h,
         ].slice(0, HISTORY_LIMIT))
       } catch (err) {
