@@ -16,8 +16,12 @@ Updated weekly. Newest entry on top.
   shell step on three cases (new week / week already present / next week).
 - Corrected the Week 13 notes below and in `docs/weekly/README.md`: the workflow ran
   late, it did not fail to run.
+- (Dhruv) `inspect_sample.py --all WORD --speaker NAME`: montage of one speaker's samples
+  (from the `speaker` column added in Week 13; `untagged` for older samples). If the
+  speaker has no samples, it says which speakers the word does have. Tested both cases on
+  `bat` (no `dhruv` samples yet; `untagged` gives the 12-sample montage).
 
-No changes from Dhruv Sharma or Dipesh Yadav this week.
+No changes from Dipesh Yadav this week.
 
 **Next:** unchanged. Record more sittings and other speakers (`collect.py --speaker`),
 then retrain from scratch.
