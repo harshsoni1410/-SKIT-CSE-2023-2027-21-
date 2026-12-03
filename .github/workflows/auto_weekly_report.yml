@@ -46,6 +46,15 @@ jobs:
             ls -la
             exit 1
           fi
+          # Scheduled runs can start hours late. If this week's report was already
+          # generated and committed by hand (e.g. with --remarks), keep that one.
+          week_tag=$(basename -- "${pdfs[0]}" | grep -o '_Week-[0-9]*_' || true)
+          existing=(weekly_reports/*"${week_tag}"*.pdf)
+          if [ -n "$week_tag" ] && [ ${#existing[@]} -gt 0 ]; then
+            echo "A report for${week_tag//_/ } already exists: ${existing[*]} - not replacing it."
+            rm -f -- "${pdfs[@]}"
+            exit 0
+          fi
           mv -- "${pdfs[@]}" weekly_reports/
 
           git config --global user.name "github-actions[bot]"
