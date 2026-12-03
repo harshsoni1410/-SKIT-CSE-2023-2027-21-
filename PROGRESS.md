@@ -20,8 +20,11 @@ Updated weekly. Newest entry on top.
   (from the `speaker` column added in Week 13; `untagged` for older samples). If the
   speaker has no samples, it says which speakers the word does have. Tested both cases on
   `bat` (no `dhruv` samples yet; `untagged` gives the 12-sample montage).
-
-No changes from Dipesh Yadav this week.
+- (Dipesh) Web UI: the prediction card shows the round-trip time (`answered in N ms`,
+  WebSocket send to reply), in amber above the PRD §6 target of 1 s
+  (`LATENCY_TARGET_MS`). History entries keep it, and the CSV export has a new
+  `latency_ms` column. Tested the CSV on sample entries; `vite build` passes. Not yet
+  checked against the running backend.
 
 **Next:** unchanged. Record more sittings and other speakers (`collect.py --speaker`),
 then retrain from scratch.
