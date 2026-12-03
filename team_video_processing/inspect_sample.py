@@ -9,6 +9,7 @@ dark, or barely show lips, no model will learn from them.
     python team_video_processing/inspect_sample.py dataset/bat/003.npy   # a specific one
     python team_video_processing/inspect_sample.py --all bat             # 12 samples of one word
     python team_video_processing/inspect_sample.py --all bat --session lamp-2  # one sitting only
+    python team_video_processing/inspect_sample.py --all bat --speaker dhruv     # one speaker only
     python team_video_processing/inspect_sample.py --summary             # quality table, all words
 
 Saves a PNG montage (22 frames in a grid) next to this script, and also tries to show it.
@@ -73,6 +74,22 @@ def files_by_session(word_dir: Path) -> dict[str, set[str]]:
     return out
 
 
+def files_by_speaker(word_dir: Path) -> dict[str, set[str]]:
+    """speaker -> names of the .npy files they recorded (from session_log.csv).
+    Rows from before collect.py --speaker existed go under "untagged"."""
+    log = word_dir / "session_log.csv"
+    out: dict[str, set[str]] = {}
+    if not log.exists():
+        return out
+    with log.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.reader(f))[1:]  # skip the header row
+    for r in rows:
+        if len(r) > 2 and r[1] == "saved":
+            name = r[4] if len(r) > 4 and r[4] else "untagged"
+            out.setdefault(name, set()).add(r[2])
+    return out
+
+
 def summarize_dataset() -> None:
     """Print per-word sample count + how many samples look too dark or static."""
     word_dirs = sorted(d for d in DATASET_DIR.iterdir() if d.is_dir() and any(d.glob("*.npy")))
@@ -117,6 +134,8 @@ def main() -> None:
     ap.add_argument("--summary", action="store_true",
                     help="print sample count and dark/static counts for every word (no files written)")
     ap.add_argument("--session", help="with --all: only samples recorded in this session tag, e.g. lamp-2")
+    ap.add_argument("--speaker", help="with --all: only samples recorded by this speaker "
+                                      "(collect.py --speaker), or 'untagged' for older samples")
     args = ap.parse_args()
 
     if args.summary:
@@ -131,6 +150,13 @@ def main() -> None:
         if args.session:
             keep = files_by_session(word_dir).get(args.session, set())
             files = [f for f in files if f.name in keep]
+        if args.speaker:
+            by_speaker = files_by_speaker(word_dir)
+            keep = by_speaker.get(args.speaker.strip().lower(), set())
+            files = [f for f in files if f.name in keep]
+            if not files:
+                sys.exit(f"no samples by speaker '{args.speaker}' in {word_dir} "
+                         f"(speakers: {', '.join(sorted(by_speaker)) or 'none'})")
         if not files:
             sys.exit(f"no samples in {word_dir}")
         rows = []
@@ -139,7 +165,8 @@ def main() -> None:
         for f in files[::step][:12]:
             rows.append(montage(np.load(f), cols=22))
         img = np.vstack(rows)
-        suffix = f"_{args.session}" if args.session else ""
+        suffix = (f"_{args.session}" if args.session else "") + \
+                 (f"_{args.speaker.strip().lower()}" if args.speaker else "")
         out = HERE / f"_inspect_{args.all}{suffix}.png"
     else:
         if args.path:
