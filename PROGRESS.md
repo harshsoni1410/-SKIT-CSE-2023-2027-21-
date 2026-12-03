@@ -4,10 +4,31 @@ Updated weekly. Newest entry on top.
 
 ---
 
+## 2026-12-03 — Week 14: report fixes
+
+**Done:**
+- `generate_report.py`: the Week 13 report spilled its signature block onto page 2. A
+  shorter chart, smaller margins and tighter spacing keep the same data (3 students,
+  9 commits, Remarks) on one page; checked by regenerating Week 13 into a temp file.
+- Workflow: the 26 Nov scheduled run started ~7 h late (07:21 IST on 27 Nov) and
+  replaced the hand-made Week 13 report, dropping its Remarks. The workflow now skips
+  the commit when `weekly_reports/` already has a report for that week. Tested the
+  shell step on three cases (new week / week already present / next week).
+- Corrected the Week 13 notes below and in `docs/weekly/README.md`: the workflow ran
+  late, it did not fail to run.
+
+No changes from Dhruv Sharma or Dipesh Yadav this week.
+
+**Next:** unchanged. Record more sittings and other speakers (`collect.py --speaker`),
+then retrain from scratch.
+
+---
+
 ## 2026-11-27 — Week 13: report tooling fixes
 
-The scheduled report workflow did not run on Thursday 26 Nov, and no commits were made
-in 21–26 Nov. This week's report was generated locally on Friday 27 Nov.
+The scheduled report workflow had not run by Friday 27 Nov morning (it started ~7 h late
+and later replaced this report; see Week 14), and no commits were made in 21–26 Nov.
+This week's report was generated locally on Friday 27 Nov.
 
 **Done:**
 - `generate_report.py`: `--since` without `--date` showed the default start date in the

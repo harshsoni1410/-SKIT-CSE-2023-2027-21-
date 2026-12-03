@@ -33,10 +33,14 @@ python generate_report.py weekly --remarks "No changes from Dhruv this week."
   report, so commits already in that report are not counted twice.
 - `--remarks TEXT`: a line under "4. Remarks", e.g. why a week has no commits.
 
-**If the Thursday workflow did not run** (it did not on 2026-11-26), generate the report
-locally with the commands above, move the PDF into `weekly_reports/`, commit and push.
-GitHub's scheduled runs can be delayed by hours or skipped; `Run workflow` in the
-Actions tab also works.
+**If the Thursday workflow has not run yet**, generate the report locally with the
+commands above, move the PDF into `weekly_reports/`, commit and push. GitHub's scheduled
+runs can start hours late (the 2026-11-26 run started ~7 h late, at 07:21 IST on 27 Nov)
+or be skipped; `Run workflow` in the Actions tab also works.
+
+The workflow does not replace a report that is already in `weekly_reports/` for the same
+week, so a late run keeps a hand-made report (and its Remarks). To regenerate a week's
+report, delete the old PDF and generate it again locally.
 
 The PDF is written to the repo root (git-ignored there); the workflow moves it into
 `weekly_reports/`. The filename carries the project week number, e.g.
